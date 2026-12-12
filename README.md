@@ -8,6 +8,10 @@ Ce dépôt regroupe mes petites applications web personnelles.
 |---|---|---|
 | Liste de courses | [apps/liste-courses](apps/liste-courses/) | En service |
 
+## Documentation
+
+La documentation fonctionnelle et technique est disponible dans [docs/](docs/README.md).
+
 ## Ajouter une application
 
 1. Créer un dossier dédié dans `apps/`.

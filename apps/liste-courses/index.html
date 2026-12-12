@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#244c3c">
+<title>Ma Liste — Courses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head>
+<body><main class="app-shell">
+<header class="hero"><div class="hero-top"><span class="eyebrow">LE QUOTIDIEN SIMPLIFIÉ</span><span class="hero-icon">🥑</span></div><h1>Ma Liste 🛒</h1><p class="tagline">Les courses, sans rien oublier.</p><div class="hero-stats"><div><strong id="remaining">0</strong><span>articles à acheter</span></div><div class="progress-side"><span id="progress-label">0% terminé</span><div class="progress-track"><div id="progress"></div></div></div></div></header>
+<section class="add-card"><h2>Ajouter un article <span>· En quelques secondes</span></h2><form id="add-form"><label class="sr-only" for="new-item">Nom de l'article</label><input id="new-item" placeholder="Ex. tomates, lait, pain…" autocomplete="off" required><button class="add-button" type="submit">＋ Ajouter</button><label class="sr-only" for="category">Catégorie</label><select id="category"><option>Fruits & légumes</option><option>Produits frais</option><option>Viande & poisson</option><option>Épicerie</option><option>Boissons</option><option>Maison</option><option>Autres</option></select><label class="sr-only" for="quantity">Quantité</label><input id="quantity" class="quantity" placeholder="Quantité"></form></section>
+<nav class="filters" aria-label="Filtrer les articles"><button class="filter active" data-filter="all" aria-pressed="true">Tout</button><button class="filter" data-filter="todo" aria-pressed="false">À acheter</button><button class="filter" data-filter="done" aria-pressed="false">Achetés</button></nav>
+<section class="list-card"><div class="list-heading"><h2>Ma liste de courses</h2><span id="count">0 article</span></div><div id="items-list"></div><div id="empty" class="empty-state"><div class="empty-illustration">🧺</div><h3>Votre liste est vide</h3><p>Ajoutez vos premiers articles ci-dessus.</p></div></section>
+<footer class="footer-actions"><button id="clear-done" class="text-button">Effacer les articles achetés</button><button id="reset" class="text-button">Tout effacer</button></footer><p class="privacy-note">Vos articles sont conservés sur cet appareil.</p>
+</main><div id="live-region" class="sr-only" aria-live="polite"></div></body></html>

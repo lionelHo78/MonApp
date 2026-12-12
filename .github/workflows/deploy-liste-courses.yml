@@ -1,10 +1,10 @@
-name: Deploy Liste de courses
+name: Deploy applications
 
 on:
   push:
     branches: [main]
     paths:
-      - "apps/liste-courses/**"
+      - "apps/**"
       - ".github/workflows/deploy-liste-courses.yml"
   workflow_dispatch:
 
@@ -28,10 +28,19 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+      - name: Prepare applications
+        run: |
+          mkdir -p _site
+          for app_dir in apps/*/; do
+            [ -d "$app_dir" ] || continue
+            app_name="$(basename "$app_dir")"
+            mkdir -p "_site/$app_name"
+            cp -R "$app_dir". "_site/$app_name/"
+          done
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: apps/liste-courses
+          path: _site
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

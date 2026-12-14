@@ -1,14 +1,14 @@
-# Ma Liste — Liste de courses
+# Ma Liste — Liste de courses familiale
 
 ## Présentation
 
-**Ma Liste** est une application web légère qui permet de préparer une liste de courses, de classer les articles et de suivre les achats au fur et à mesure. Elle est conçue pour être utilisée depuis un navigateur, sur ordinateur ou mobile.
+**Ma Liste** est une application de courses partagée par un foyer. Chaque membre se connecte avec son propre compte et retrouve les mêmes listes, mises à jour en temps réel.
 
 - **Application en ligne :** https://lionelho78.github.io/mesApplications/liste-courses/
-- **Code source :** `apps/liste-courses/`
-- **Technologies :** HTML, CSS et JavaScript natifs.
-- **Hébergement :** GitHub Pages.
-- **Données :** stockage local dans le navigateur (`localStorage`).
+- **Frontend :** `apps/liste-courses/` (HTML, CSS, JavaScript natifs).
+- **Serveur :** `server/` (Node.js, Express, SQLite, WebSocket).
+- **Hébergement :** GitHub Pages pour l'interface, petit serveur pour l'API.
+- **Données :** base SQLite sur le serveur + cache local pour le mode hors-ligne.
 
 ## Sommaire
 
@@ -17,16 +17,25 @@
 3. [Installation et déploiement](installation-deploiement.md)
 4. [Pistes d'évolution](evolutions.md)
 
-## Périmètre actuel
+## Principe
 
-L'application est autonome : aucun compte, serveur applicatif, base de données ou service externe n'est nécessaire pour gérer la liste. Les données restent dans le navigateur et sur l'appareil où elles ont été saisies. Elles ne sont pas synchronisées automatiquement entre plusieurs appareils.
+Un **foyer** rassemble des membres et des listes. Le créateur du foyer en est le **propriétaire** ; il peut nommer des **administrateurs**, qui gèrent les membres et les invitations. Un **membre** participe aux listes sans pouvoir inviter.
 
-## Fichiers de l'application
+Les invitations se partagent par lien : aucun envoi d'e-mail n'est nécessaire. Un lien peut être réservé à une adresse e-mail et expire après quelques jours.
 
-| Fichier | Rôle |
-|---|---|
-| `index.html` | Structure et contenu de la page |
-| `style.css` | Présentation graphique et adaptation mobile |
-| `app.js` | Gestion des articles, interactions et sauvegarde |
+Le serveur diffuse chaque changement aux autres membres connectés. Si le réseau disparaît, l'application continue de fonctionner avec les données enregistrées et rejoue les modifications au retour de la connexion.
 
-Les fichiers sont situés dans `apps/liste-courses/` à la racine du dépôt.
+## Documentation associée
+
+- [`apps/liste-courses/README.md`](../../apps/liste-courses/README.md) — démarrage rapide du frontend.
+- [`server/README.md`](../../server/README.md) — configuration, API, déploiement du serveur.
+
+## Maintenance
+
+À chaque évolution :
+
+- mettre à jour le guide utilisateur si le comportement visible change ;
+- mettre à jour l'architecture si le modèle de données, l'API ou la synchronisation change ;
+- lancer `npm test` dans `server/` ;
+- vérifier le parcours complet dans un navigateur (connexion, liste, hors-ligne, invitation) ;
+- vérifier le déploiement GitHub Actions et la variable `API_BASE_URL`.

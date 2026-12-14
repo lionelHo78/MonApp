@@ -23,11 +23,19 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    env:
+      # Variable de dépôt (Settings → Secrets and variables → Actions → Variables).
+      # Exemple : https://mon-serveur.example.com
+      # Laisser vide pour utiliser le serveur qui sert la page.
+      API_BASE_URL: ${{ vars.API_BASE_URL }}
+      BUILD_VERSION: ${{ github.sha }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+
       - name: Prepare applications
         run: |
           mkdir -p _site
@@ -37,10 +45,36 @@ jobs:
             mkdir -p "_site/$app_name"
             cp -R "$app_dir". "_site/$app_name/"
           done
+
+      - name: Inject runtime configuration
+        run: |
+          node --input-type=module - <<'NODE'
+          import fs from "node:fs";
+
+          const file = "_site/liste-courses/config.js";
+          if (!fs.existsSync(file)) {
+            console.log("config.js absent, rien à injecter.");
+            process.exit(0);
+          }
+
+          const apiBase = (process.env.API_BASE_URL || "")
+            .trim()
+            .replace(/\/+$/, "");
+          const version = (process.env.BUILD_VERSION || "dev").slice(0, 12);
+
+          let source = fs.readFileSync(file, "utf8");
+          source = source
+            .replaceAll("__API_BASE_URL__", apiBase)
+            .replaceAll("__BUILD_VERSION__", version);
+          fs.writeFileSync(file, source);
+          console.log(`config.js préparé (API: ${apiBase || "même origine"}, version: ${version})`);
+          NODE
+
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

@@ -1,0 +1,19 @@
+# Dépendances
+node_modules/
+
+# Données locales du serveur (base SQLite, secret JWT généré)
+server/data/
+
+# Configuration locale
+.env
+.env.*
+!.env.example
+
+# Journaux et fichiers temporaires
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Couverture de tests
+coverage/

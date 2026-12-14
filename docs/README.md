@@ -4,7 +4,8 @@ Ce répertoire contient la documentation des applications hébergées dans ce d�
 
 ## Applications
 
-- [Liste de courses](liste-courses/README.md) — documentation fonctionnelle et technique de la première application.
+- [Ma Liste — liste de courses familiale](liste-courses/README.md) — documentation fonctionnelle et technique.
+- [Serveur mutualisé](../server/README.md) — configuration, API et déploiement du backend.
 
 ## Convention
 
